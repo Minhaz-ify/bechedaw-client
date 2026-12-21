@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <circle cx="660" cy="110" r="140" fill="#38bdf8" fill-opacity="0.1"/>
+  <circle cx="140" cy="490" r="150" fill="#f2a516" fill-opacity="0.12"/>
+  <g transform="translate(230 185)" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="70" cy="155" r="55" stroke="#f2a516"/>
+    <circle cx="270" cy="155" r="55" stroke="#f2a516"/>
+    <path d="M70 155 L145 65 L220 65 L270 155 M145 65 L175 155 L70 155"/>
+    <line x1="205" y1="35" x2="245" y2="35"/>
+    <line x1="120" y1="45" x2="160" y2="45"/>
+  </g>
+  <text x="400" y="485" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" fill="#ffffff">Vehicles</text>
+  <text x="400" y="525" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#bae6fd">Motorcycles · Bicycles · Scooters</text>
+</svg>

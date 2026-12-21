@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#2e1065"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <circle cx="670" cy="120" r="130" fill="#ffffff" fill-opacity="0.07"/>
+  <circle cx="130" cy="500" r="150" fill="#f2a516" fill-opacity="0.12"/>
+  <g transform="translate(260 165)" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M140 45 C100 20, 35 20, 0 40 V215 C35 195, 100 195, 140 220 C180 195, 245 195, 280 215 V40 C245 20, 180 20, 140 45 Z" fill="#ffffff" fill-opacity="0.1"/>
+    <line x1="140" y1="45" x2="140" y2="220" stroke="#f2a516"/>
+  </g>
+  <text x="400" y="485" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" fill="#ffffff">Books</text>
+  <text x="400" y="525" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#ddd6fe">Textbooks · Novels · Study Guides</text>
+</svg>

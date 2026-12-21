@@ -2,8 +2,8 @@
 
 A full-stack, role-based marketplace for pre-owned goods. Verified sellers, moderated listings, Stripe payments, buyer reviews, admin analytics and an AI shopping assistant.
 
-- **Live site:** https://YOUR-CLIENT.vercel.app
-- **Server API:** https://YOUR-SERVER.vercel.app
+- **Live site:** https://bechedaw-client-henna.vercel.app
+- **Server API:** https://bechedaw-server-nu.vercel.app
 - **Server repo:** https://github.com/Minhaz-ify/bechedaw-server
 
 ## Test credentials

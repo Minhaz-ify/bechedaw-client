@@ -42,8 +42,8 @@ export default function Home() {
             </div>
           </motion.div>
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.15 }} className="grid grid-cols-2 gap-4">
-            {[["smartphone", 1], ["sofa", 2], ["bicycle", 3], ["books", 4]].map(([kw, n], i) => (
-              <img key={kw} src={`https://loremflickr.com/600/450/${kw}?lock=${n + 20}`} alt={kw} className={`rounded-2xl object-cover aspect-[4/3] w-full border-4 border-white/10 ${i % 2 ? "mt-6" : ""}`} />
+            {[["electronics", "Electronics"], ["furniture", "Furniture"], ["vehicles", "Vehicles"], ["books", "Books"]].map(([slug, label], i) => (
+              <img key={slug} src={`/images/${slug}.svg`} alt={label} className={`rounded-2xl object-cover aspect-[4/3] w-full border-4 border-white/10 ${i % 2 ? "mt-6" : ""}`} />
             ))}
           </motion.div>
         </div>

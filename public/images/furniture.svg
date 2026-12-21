@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#92400e"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <circle cx="670" cy="120" r="130" fill="#f2a516" fill-opacity="0.12"/>
+  <circle cx="140" cy="490" r="150" fill="#ffffff" fill-opacity="0.06"/>
+  <g transform="translate(230 190)" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 90 V30 a24 24 0 0 1 24-24 h212 a24 24 0 0 1 24 24 v60" fill="#ffffff" fill-opacity="0.1"/>
+    <rect x="10" y="90" width="320" height="80" rx="18" fill="#ffffff" fill-opacity="0.14"/>
+    <line x1="45" y1="170" x2="45" y2="205" stroke="#f2a516"/>
+    <line x1="295" y1="170" x2="295" y2="205" stroke="#f2a516"/>
+  </g>
+  <text x="400" y="485" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" fill="#ffffff">Furniture</text>
+  <text x="400" y="525" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#fde68a">Sofas · Tables · Beds</text>
+</svg>
