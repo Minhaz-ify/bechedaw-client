@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import toast from "react-hot-toast";
-import { FaXTwitter, FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
-import { FiMail, FiMapPin, FiPhone } from "react-icons/fi";
+import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
+import { FiCode, FiGlobe, FiMail, FiMapPin, FiPhone } from "react-icons/fi";
 import { Logo } from "./ui";
 
 export default function Footer() {
@@ -17,9 +17,15 @@ export default function Footer() {
         <div>
           <Link href="/"><Logo light /></Link>
           <p className="mt-4 text-sm text-neutral-content/70">A trusted community marketplace to buy and sell pre-owned goods with verified sellers and secure payments.</p>
-          <div className="flex gap-3 mt-5">
-            {[FaXTwitter, FaFacebookF, FaInstagram, FaLinkedinIn].map((I, i) => (
-              <a key={i} href="#" aria-label="social link" className="btn btn-circle btn-sm btn-ghost border border-white/20 hover:bg-primary"><I /></a>
+          <div className="flex flex-wrap gap-3 mt-5">
+            {[
+              [FaGithub, "https://github.com/Minhaz-ify", "GitHub"],
+              [FaLinkedinIn, "https://linkedin.com/in/minhazify", "LinkedIn"],
+              [FiCode, "https://leetcode.com/u/Minhazify0/", "LeetCode"],
+              [FaWhatsapp, "https://wa.me/8801885221084", "WhatsApp"],
+              [FiGlobe, "https://minhaz-portfolio-mu.vercel.app/", "Portfolio"],
+            ].map(([I, href, label]) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="btn btn-circle btn-sm btn-ghost border border-white/20 hover:bg-primary"><I /></a>
             ))}
           </div>
         </div>
@@ -39,8 +45,8 @@ export default function Footer() {
             <li><Link className="hover:text-accent" href="/about#terms">Terms & Conditions</Link></li>
           </ul>
           <ul className="space-y-2 text-sm text-neutral-content/70 mt-5">
-            <li className="flex items-center gap-2"><FiMail /> support@bechedaw.com</li>
-            <li className="flex items-center gap-2"><FiPhone /> +880 1700-000000</li>
+            <li><a href="mailto:minhajabc23@gmail.com" className="flex items-center gap-2 hover:text-accent"><FiMail /> minhajabc23@gmail.com</a></li>
+            <li><a href="tel:+8801885221084" className="flex items-center gap-2 hover:text-accent"><FiPhone /> +880 1885-221084</a></li>
             <li className="flex items-center gap-2"><FiMapPin /> Chattogram, Bangladesh</li>
           </ul>
         </div>
