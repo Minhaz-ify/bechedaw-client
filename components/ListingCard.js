@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 import { FiMapPin, FiHeart } from "react-icons/fi";
 import { authClient } from "@/lib/auth-client";
 import { api } from "@/lib/api";
-import { money, FALLBACK_IMG } from "@/lib/format";
+import { money, FALLBACK_IMG, listingFallback } from "@/lib/format";
 
 export default function ListingCard({ item, saved = false, onToggle }) {
   const { data: session } = authClient.useSession();
@@ -27,7 +27,7 @@ export default function ListingCard({ item, saved = false, onToggle }) {
   return (
     <div className="card-lift h-full flex flex-col bg-base-100 rounded-box border border-base-300 overflow-hidden">
       <div className="relative aspect-[4/3] bg-base-300">
-        <img src={item.images?.[0] || FALLBACK_IMG} alt={item.title} className="size-full object-cover" loading="lazy" />
+        <img src={item.images?.[0] || FALLBACK_IMG} alt={item.title} onError={listingFallback(item.categoryName)} className="size-full object-cover" loading="lazy" />
         <span className="absolute top-3 left-3 badge badge-accent capitalize font-semibold">{item.condition}</span>
         {item.status === "sold" && <span className="absolute inset-0 grid place-items-center bg-black/50 text-white font-bold text-lg">SOLD</span>}
         <button onClick={toggle} aria-label="Save to wishlist" className="absolute top-3 right-3 btn btn-circle btn-sm bg-white/90 border-0">

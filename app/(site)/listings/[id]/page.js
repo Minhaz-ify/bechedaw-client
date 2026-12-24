@@ -7,7 +7,7 @@ import { FiMapPin, FiEye, FiStar, FiHeart } from "react-icons/fi";
 import { authClient } from "@/lib/auth-client";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
-import { money, fdate, FALLBACK_IMG } from "@/lib/format";
+import { money, fdate, FALLBACK_IMG, listingFallback } from "@/lib/format";
 import { Empty, Spinner, StatusBadge } from "@/components/ui";
 
 export default function ListingDetails({ params }) {
@@ -41,12 +41,12 @@ export default function ListingDetails({ params }) {
     <div className="container-x py-10 grid lg:grid-cols-[1.2fr_1fr] gap-10">
       <div>
         <div className="aspect-[4/3] rounded-box overflow-hidden bg-base-300 border border-base-300">
-          <img src={l.images?.[idx] || FALLBACK_IMG} alt={l.title} className="size-full object-cover" />
+          <img src={l.images?.[idx] || FALLBACK_IMG} alt={l.title} onError={listingFallback(l.categoryName)} className="size-full object-cover" />
         </div>
         <div className="grid grid-cols-5 gap-3 mt-3">
           {l.images?.map((src, i) => (
             <button key={i} onClick={() => setIdx(i)} className={`aspect-square rounded-xl overflow-hidden border-2 ${i === idx ? "border-primary" : "border-transparent"}`}>
-              <img src={src} alt="" className="size-full object-cover" />
+              <img src={src} alt="" onError={listingFallback(l.categoryName)} className="size-full object-cover" />
             </button>
           ))}
         </div>
