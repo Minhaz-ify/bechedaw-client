@@ -12,8 +12,11 @@ export default function Chatbot() {
   const [loading, setLoading] = useState(false);
   const [input, setInput] = useState("");
   const [msgs, setMsgs] = useState([{ role: "assistant", content: "Hi! I'm Bechedaw Assistant. Tell me what you're looking for or ask me how buying and selling works.", listings: [] }]);
-  const end = useRef(null);
-  useEffect(() => end.current?.scrollIntoView({ behavior: "smooth" }), [msgs, loading, open]);
+  const listRef = useRef(null);
+  useEffect(() => {
+    const el = listRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [msgs, loading, open]);
 
   const send = async (text) => {
     const content = (text ?? input).trim();
@@ -43,7 +46,7 @@ export default function Chatbot() {
             <b>Bechedaw Assistant</b>
             <p className="text-xs opacity-80">Finds real listings & answers your questions</p>
           </div>
-          <div className="flex-1 overflow-y-auto p-3 space-y-3 bg-base-200">
+          <div ref={listRef} className="flex-1 overflow-y-auto p-3 space-y-3 bg-base-200">
             {msgs.map((m, i) => (
               <div key={i} className={`chat ${m.role === "user" ? "chat-end" : "chat-start"}`}>
                 <div className={`chat-bubble text-sm whitespace-pre-wrap ${m.role === "user" ? "chat-bubble-primary" : m.error ? "chat-bubble-error" : "bg-base-100 text-base-content"}`}>{m.content}</div>
@@ -71,7 +74,6 @@ export default function Chatbot() {
                 ))}
               </div>
             )}
-            <div ref={end} />
           </div>
           <form onSubmit={(e) => { e.preventDefault(); send(); }} className="p-3 border-t border-base-300 join w-full">
             <input value={input} onChange={(e) => setInput(e.target.value)} maxLength={500} className="input join-item w-full" placeholder="Ask anything…" />

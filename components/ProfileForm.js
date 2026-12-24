@@ -10,7 +10,9 @@ export default function ProfileForm() {
   const { data: me, loading, reload } = useApi("/users/me");
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState("");
-  useEffect(() => me && setPreview(me.image || ""), [me]);
+  useEffect(() => {
+    if (me) setPreview(me.image || "");
+  }, [me]);
   if (loading) return <Spinner />;
   const isSeller = me.role === "seller";
 

@@ -16,8 +16,12 @@ export default function ListingsExplorer({ initialSearch = "", fixedCategory = "
 
   const qs = new URLSearchParams({ ...Object.fromEntries(Object.entries(debounced).filter(([, v]) => v)), page, limit: 9 }).toString();
   const { data, loading, error, reload } = useApi(`/listings?${qs}`, { auth: false });
-  useEffect(() => setPage(1), [debounced]);
-  useEffect(() => setF((s) => ({ ...s, search: initialSearch })), [initialSearch]);
+  useEffect(() => {
+    setPage(1);
+  }, [debounced]);
+  useEffect(() => {
+    setF((s) => ({ ...s, search: initialSearch }));
+  }, [initialSearch]);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
 
   return (
