@@ -31,10 +31,11 @@ export function HeroSearch() {
         </label>
         <div className="relative sm:w-44">
           <FiMapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-base-content/50 pointer-events-none" />
-          <select className="select select-ghost w-full pl-9 text-base-content" value={city} onChange={(e) => setCity(e.target.value)} aria-label="City">
+          <select className="w-full h-12 appearance-none bg-transparent rounded-lg pl-9 pr-8 text-base-content outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-primary" value={city} onChange={(e) => setCity(e.target.value)} aria-label="City">
             <option value="">All cities</option>
             {CITIES.map((c) => <option key={c}>{c}</option>)}
           </select>
+          <FiChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 text-base-content/50 pointer-events-none" />
         </div>
         <button className="btn btn-primary">Search</button>
       </form>
