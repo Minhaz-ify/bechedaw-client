@@ -29,13 +29,13 @@ export function HeroSearch() {
           <FiSearch className="text-base-content/50" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search iPhone, desk, camera…" aria-label="Search listings" />
         </label>
-        <label className="select select-ghost sm:w-44 text-base-content">
-          <FiMapPin className="text-base-content/50" />
-          <select value={city} onChange={(e) => setCity(e.target.value)} aria-label="City">
+        <div className="relative sm:w-44">
+          <FiMapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-base-content/50 pointer-events-none" />
+          <select className="select select-ghost w-full pl-9 text-base-content" value={city} onChange={(e) => setCity(e.target.value)} aria-label="City">
             <option value="">All cities</option>
             {CITIES.map((c) => <option key={c}>{c}</option>)}
           </select>
-        </label>
+        </div>
         <button className="btn btn-primary">Search</button>
       </form>
       <div className="flex flex-wrap items-center gap-2 mt-3 text-sm">
