@@ -5,6 +5,7 @@ import { FiUserPlus, FiSearch, FiCreditCard, FiStar, FiShield, FiCheckCircle, Fi
 import { useApi } from "@/lib/hooks";
 import ListingCard from "@/components/ListingCard";
 import { CardSkeleton, Empty, SectionHeading } from "@/components/ui";
+import { HeroSearch, ConditionGuide, PickupHubs, TrustTips, Faq } from "@/components/HomeSections";
 
 const fade = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-60px" }, transition: { duration: 0.5 } };
 
@@ -36,6 +37,7 @@ export default function Home() {
             <span className="badge badge-accent font-bold mb-5">Bechedaw = বেচে দাও · Sell it, Buy it</span>
             <h1 className="text-4xl md:text-6xl font-extrabold leading-tight">Give pre-owned goods a <span className="text-accent">second life</span>.</h1>
             <p className="mt-5 text-lg text-neutral-content/75 max-w-xl">A trusted marketplace for your community — verified sellers, moderated listings, secure payments and honest reviews. No more chaotic buy-and-sell groups.</p>
+            <HeroSearch />
             <div className="flex flex-wrap gap-3 mt-8">
               <Link href="/become-seller" className="btn btn-accent btn-lg">Start Selling</Link>
               <Link href="/listings" className="btn btn-outline btn-lg text-white border-white/40 hover:bg-white hover:text-secondary">Explore Listings <FiArrowRight /></Link>
@@ -92,6 +94,8 @@ export default function Home() {
         </div>
       </section>
 
+      <ConditionGuide />
+
       {/* Why */}
       <section className="container-x pt-24">
         <SectionHeading eyebrow="Built on trust" title="Why Choose Bechedaw.com?" />
@@ -105,6 +109,9 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <PickupHubs />
+      <TrustTips />
 
       {/* Testimonials */}
       {reviews.data?.length > 0 && (
@@ -124,6 +131,8 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      <Faq />
 
       {/* CTA */}
       <section className="container-x pt-24">

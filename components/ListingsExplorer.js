@@ -8,8 +8,8 @@ import { CardSkeleton, Empty, ErrorBox, Pagination } from "./ui";
 
 const blank = { search: "", category: "", minPrice: "", maxPrice: "", condition: "", location: "", sort: "newest" };
 
-export default function ListingsExplorer({ initialSearch = "", fixedCategory = "" }) {
-  const [f, setF] = useState({ ...blank, search: initialSearch, category: fixedCategory });
+export default function ListingsExplorer({ initialSearch = "", initialLocation = "", initialCondition = "", initialMaxPrice = "", initialSort = "", fixedCategory = "" }) {
+  const [f, setF] = useState({ ...blank, search: initialSearch, location: initialLocation, condition: initialCondition, maxPrice: initialMaxPrice, sort: initialSort || blank.sort, category: fixedCategory });
   const [page, setPage] = useState(1);
   const debounced = useDebounce(f);
   const { data: cats } = useApi("/categories", { auth: false });
@@ -20,8 +20,8 @@ export default function ListingsExplorer({ initialSearch = "", fixedCategory = "
     setPage(1);
   }, [debounced]);
   useEffect(() => {
-    setF((s) => ({ ...s, search: initialSearch }));
-  }, [initialSearch]);
+    setF((s) => ({ ...s, search: initialSearch, location: initialLocation, condition: initialCondition, maxPrice: initialMaxPrice, sort: initialSort || blank.sort }));
+  }, [initialSearch, initialLocation, initialCondition, initialMaxPrice, initialSort]);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
 
   return (

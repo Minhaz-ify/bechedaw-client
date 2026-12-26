@@ -6,7 +6,15 @@ import { Spinner } from "@/components/ui";
 
 function Inner() {
   const sp = useSearchParams();
-  return <ListingsExplorer initialSearch={sp.get("search") || ""} />;
+  return (
+    <ListingsExplorer
+      initialSearch={sp.get("search") || ""}
+      initialLocation={sp.get("location") || ""}
+      initialCondition={sp.get("condition") || ""}
+      initialMaxPrice={sp.get("maxPrice") || ""}
+      initialSort={sp.get("sort") || ""}
+    />
+  );
 }
 
 export default function ListingsPage() {
